@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku 9×9</title>
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:24px;
+      background:#0b0f17;
+      color:#e9eefc;
+      font-family:system-ui;
+    }
+
+    .wrap{
+      width:min(980px,100%);
+    }
+
+    h2{
+      margin:0 0 14px 0;
+      font-size:28px;
+    }
+
+    .top{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    select, button{
+      font-size:16px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #3a4a7a;
+      background:#162343;
+      color:#e9eefc;
+    }
+
+    button{ cursor:pointer; }
+
+    #timerBox{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(233,238,252,.18);
+      background:rgba(255,255,255,.04);
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+
+    #msg{
+      margin:8px 0 0;
+      min-height:24px;
+      color:#a9b3cc;
+      font-weight:700;
+    }
+
+    /* Plansza */
+    #grid{
+      width: 540px;          /* 9*60 = 540 */
+      max-width: 95vw;
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(9, 1fr);
+      border:4px solid #e9eefc;
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(255,255,255,.03);
+    }
+
+    #grid input{
+      width:100%;
+      height:60px;           /* równe kwadraty */
+      text-align:center;
+      font-size:24px;
+      font-weight:800;
+      border:1px solid rgba(233,238,252,.25);
+      background:transparent;
+      color:#e9eefc;
+      outline:none;
+      padding:0;
+      margin:0;
+      box-sizing:border-box;
+    }
+
+    #grid input:disabled{
+      background:rgba(255,255,255,.07);
+      color:#ffffff;
+    }
+
+    /* Grube linie 3×3 (pionowe) */
+    #grid input:nth-child(9n+3),
+    #grid input:nth-child(9n+6){
+      border-right:4px solid rgba(233,238,252,.75);
+    }
+
+    /* Grube linie 3×3 (poziome) – po wierszach 3 i 6 */
+    #grid input:nth-child(n+19):nth-child(-n+27),
+    #grid input:nth-child(n+46):nth-child(-n+54){
+      border-bottom:4px solid rgba(233,238,252,.75);
+    }
+
+    /* Podświetlenia */
+    .bad{ background: rgba(255, 90, 90, .22) !important; }
+    .good{ background: rgba(110, 254, 168, .16) !important; }
+    .focusLine{ background: rgba(110, 168, 254, .10); }
+    .hinted{ outline: 3px solid rgba(110, 168, 254, .65); outline-offset:-3px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h2>Sudoku 9×9</h2>
+
+    <div class="top">
+      <select id="difficulty">
+        <option value="easy">łatwe</option>
+        <option value="hard">trudne</option>
+        <option value="vhard">bardzo trudne</option>
+      </select>
+
+      <button id="newBtn" type="button">Nowe (losowe)</button>
+      <button id="checkBtn" type="button">Sprawdź</button>
+      <button id="hintBtn" type="button">Hint</button>
+      <button id="revealBtn" type="button">Pokaż rozwiązanie</button>
+
+      <div id="timerBox">
+        ⏱️ <span id="timer">00:00</span>
+      </div>
+    </div>
+
+    <div id="msg"></div>
+
+    <div id="grid"></div>
+
+    <script src="/static/app.js"></script>
+  </div>
+</body>
+</html>
